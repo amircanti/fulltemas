@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conceptos y Fórmulas Generales - EstudiaLisama</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      flex: 1;
+    }
+    .titulo-principal {
+      text-align: center;
+      color: white;
+      margin-bottom: 20px;
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    .subtitulo {
+      text-align: center;
+      color: #f8f9fa;
+      margin-bottom: 30px;
+      font-size: 1.2rem;
+      font-weight: 300;
+    }
+    section {
+      background: rgba(255,255,255,0.95);
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    section h2 {
+      color: #007bff;
+      border-bottom: 2px solid #007bff;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .tema {
+      background: #f0f8ff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .tema:hover {
+      transform: scale(1.02);
+    }
+    .tema i {
+      font-size: 1.5rem;
+      color: #007bff;
+    }
+    .tema-title {
+      font-size: 1.1rem;
+      color: #333;
+    }
+    .btn-toggle, .btn-back {
+      background-color: #007bff;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      text-decoration: none;
+      display: inline-block;
+      margin: 10px 0;
+    }
+    .btn-toggle:hover, .btn-back:hover {
+      background-color: #0056b3;
+    }
+    .btn-back-container {
+      width: 100%;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+    .formulas {
+      display: none;
+      margin-top: 10px;
+      padding: 15px;
+      background: white;
+      border-radius: 6px;
+    }
+    .formula-item {
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px dashed #ddd;
+    }
+    .formula-item:last-child {
+      border-bottom: none;
+    }
+    .formula {
+      font-family: 'Courier New', monospace;
+      background: #f8f9fa;
+      padding: 8px 12px;
+      border-radius: 4px;
+      display: inline-block;
+      margin: 5px 0;
+    }
+    .concepto {
+      color: #555;
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+    .ejemplo {
+      font-style: italic;
+      color: #666;
+      font-size: 0.9rem;
+      margin-top: 5px;
+      padding-left: 15px;
+      border-left: 3px solid #007bff;
+    }
+    footer {
+      text-align: center;
+      color: white;
+      padding: 20px;
+      margin-top: 30px;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+    footer p {
+      margin-bottom: 5px;
+    }
+    .creadores {
+      font-style: italic;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="btn-back-container">
+      <a href="javascript:history.back()" class="btn-back">
+        <i class="fas fa-arrow-left"></i> Regresar
+      </a>
+    </div>
+    
+    <h1 class="titulo-principal">Conceptos y Fórmulas Generales</h1>
+    <p class="subtitulo">Recursos educativos para estudiantes de grado 11</p>
+    
+    <section>
+      <h2><i class="fas fa-graduation-cap"></i> Matemáticas</h2>
+      <div class="tema">
+        <span class="tema-title">Funciones y límites</span>
+        <button class="btn-toggle" onclick="toggle('f_mate1')">Ver fórmulas</button>
+      </div>
+      <div class="formulas" id="f_mate1">
+        <div class="formula-item">
+          <div class="formula">Teorema de Pitágoras: a² + b² = c²</div>
+          <div class="concepto">Relación fundamental en geometría para triángulos rectángulos, donde 'c' representa la hipotenusa y 'a' y 'b' los catetos. Este teorema es la base para calcular distancias y resolver problemas geométricos en dos dimensiones. Su aplicación se extiende a múltiples áreas como arquitectura, navegación y física.</div>
+          <div class="ejemplo">Ejemplo: Si los catetos miden 3 y 4, la hipotenusa es 5 porque 3² + 4² = 9 + 16 = 25, cuya raíz cuadrada es 5.</div>
+        </div>
+        <div class="formula-item">
+          <div class="formula">Fórmula general: x = (−b ± √(b²−4ac)) / (2a)</div>
+          <div class="concepto">Solución para ecuaciones cuadráticas de la forma ax² + bx + c = 0. El discriminante (b²-4ac) determina la naturaleza de las raíces: positivo (dos raíces reales), cero (una raíz real) o negativo (raíces complejas). Esta fórmula es fundamental en álgebra y tiene aplicaciones en física para resolver problemas de movimiento parabólico y en economía para calcular puntos de equilibrio.</div>
+        </div>
+      </div>
+
+      <div class="tema">
+        <span class="tema-title">Cálculo diferencial e integral</span>
+        <button class="btn-toggle" onclick="toggle('f_mate2')">Ver fórmulas</button>
+      </div>
+      <div class="formulas" id="f_mate2">
+        <div class="formula-item">
+          <div class="formula">Derivada: d(xⁿ)/dx = n·xⁿ⁻¹</div>
+          <div class="concepto">Regla básica de derivación para funciones potenciales. La derivada representa la tasa de cambio instantánea de una función y es fundamental en física para calcular velocidades (derivada de la posición) y aceleraciones (derivada de la velocidad). En economía, las derivadas se usan para calcular costos marginales y beneficios máximos. Esta regla específica es la base para derivar polinomios y funciones más complejas.</div>
+        </div>
+        <div class="formula-item">
+          <div class="formula">Integral: ∫xⁿ dx = xⁿ⁺¹/(n+1) + C</div>
+          <div class="concepto">Fórmula fundamental de integración para funciones potenciales, donde C es la constante de integración. La integral es el proceso inverso a la derivada y permite calcular áreas bajo curvas, volúmenes de revolución y trabajo realizado por fuerzas variables. En probabilidad, las integrales se usan para calcular valores esperados y en física para determinar cantidades como el centro de masa y momentos de inercia.</div>
+        </div>
+      </div>
+
+      <div class="tema">
+        <span class="tema-title">Estadística y probabilidad</span>
+        <button class="btn-toggle" onclick="toggle('f_mate3')">Ver fórmulas</button>
+      </div>
+      <div class="formulas" id="f_mate3">
+        <div class="formula-item">
+          <div class="formula">Media: x̄ = (Σxᵢ)/n</div>
+          <div class="concepto">Medida de tendencia central que representa el promedio aritmético de un conjunto de datos. Es sensible a valores extremos (outliers) y se usa ampliamente en investigación científica, economía y ciencias sociales. La media es la base para cálculos más avanzados como la varianza y la desviación estándar. En distribuciones normales, la media coincide con la mediana y la moda.</div>
+        </div>
+        <div class="formula-item">
+          <div class="formula">Probabilidad: P(A) = casos favorables / casos posibles</div>
+          <div class="concepto">Definición clásica de probabilidad para eventos equiprobables, desarrollada inicialmente por Pierre-Simon Laplace. La probabilidad cuantifica la incertidumbre y es fundamental en teoría de juegos, estadística inferencial y toma de decisiones. Cuando los eventos no son equiprobables, se usan enfoques como la probabilidad frecuentista (repetición de experimentos) o subjetiva (grados de creencia).</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><i class="fas fa-atom"></i> Física</h2>
+      <div class="tema">
+        <span class="tema-title">Mecánica (Newton)</span>
+        <button class="btn-toggle" onclick="toggle('f_fis1')">Ver fórmulas</button>
+      </div>
+      <div class="formulas" id="f_fis1">
+        <div class="formula-item">
+          <div class="formula">F = m × a</div>
+          <div class="concepto">Segunda ley de Newton: establece que la fuerza neta aplicada sobre un objeto es directamente proporcional a la aceleración que adquiere, siendo la masa la constante de proporcionalidad. Esta ley fundamental explica desde el movimiento de los planetas hasta el funcionamiento de vehículos. Requiere un sistema de referencia inercial y es válida para velocidades mucho menores que la velocidad de la luz (donde aplica la relatividad especial).</div>
+        </div>
+        <div class="formula-item">
+          <div class="formula">Energía cinética: Ec = ½ × m × v²</div>
+          <div class="concepto">Energía asociada al movimiento de un cuerpo, proporcional a su masa y al cuadrado de su velocidad. Esta forma de energía es clave en el principio de conservación de la energía mecánica y en termodinámica (donde se relaciona con la temperatura a nivel molecular). En colisiones, la energía cinética ayuda a clasificarlas como elásticas (se conserva) o inelásticas (no se conserva).</div>
+        </div>
+      </div>
+
+      <div class="tema">
+        <span class="tema-title">Velocidad y trabajo</span>
+        <button class="btn-toggle" onclick="toggle('f_fis2')">Ver fórmulas</button>
+      </div>
+      <div class="formulas" id="f_fis2">
+        <div class="formula-item">
+          <div class="formula">Velocidad: v = d / t</div>
+          <div class="concepto">Velocidad media como distancia recorrida sobre tiempo empleado. Es una magnitud vectorial (tiene módulo, dirección y sentido) y su unidad en el SI es m/s. La velocidad instantánea es la derivada de la posición respecto al tiempo. En cinemática, se distingue entre velocidad media (para un intervalo) e instantánea (en un momento preciso). La rapidez es su equivalente escalar (solo módulo).</div>
+        </div>
+        <div class="formula-item">
+          <div class="formula">Trabajo: W = F · d · cos(θ)</div>
+          <div class="concepto">Trabajo mecánico como producto escalar de fuerza por desplazamiento, donde θ es el ángulo entre ambos vectores. El trabajo es una forma de transferencia de energía y su unidad es el julio (J). Cuando fuerza y desplazamiento son paralelos (θ=0°), el trabajo es máximo; perpendiculares (θ=90°), es nulo. En termodinámica, el trabajo se relaciona con cambios de volumen a presión constante.</div>
+        </div>
+      </div>
+
+      <div class="tema">
+        <span class="tema-title">Electromagnetismo</span>
+        <button class="btn-toggle" onclick="toggle('f_fis3')">Ver fórmulas</button>
+      </div>
+      <div class="formulas" id="f_fis3">
+        <div class="formula-item">
+          <div class="formula">Ley de Ohm: V = I × R</div>
+          <div class="concepto">Relación fundamental en circuitos eléctricos que establece que la diferencia de potencial (V) entre dos puntos es directamente proporcional a la corriente (I), siendo la resistencia (R) la constante. Válida para materiales óhmicos (donde R es constante). La resistencia depende de la resistividad del material, su longitud y área transversal. Esta ley es la base del diseño de circuitos electrónicos y sistemas eléctricos.</div>
+        </div>
+        <div class="formula-item">
+          <div class="formula">Campo eléctrico: E = F / q</div>
+          <div class="concepto">Intensidad de campo eléctrico como fuerza por unidad de carga positiva. Es un campo vectorial que describe cómo una carga afecta el espacio a su alrededor. Las líneas de campo salen de cargas positivas y entran en negativas. En conductores en equilibrio, el campo interior es nulo (principio de jaula de Faraday). El campo eléctrico es conservativo, lo que permite definir el potencial eléctrico.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><i class="fas fa-flask"></i> Química</h2>
+      <div class="tema">
+        <span class="tema-title">Estequiometría</span>
+        <button class="btn-toggle" onclick="toggle('f_qui1')">Ver fórmulas</button>
+      </div>
+      <div class="formulas" id="f_qui1">
+        <div class="formula-item">
+          <div class="formula">Moles: n = m / M</div>
+          <div class="concepto">Cantidad de sustancia (en moles) como masa dividida por masa molar. El mol es la unidad básica en química que representa 6.022×10²³ partículas (número de Avogadro). Permite relacionar masa atómica con cantidades macroscópicas y es esencial para balancear ecuaciones químicas. La masa molar (M) se expresa en g/mol y numéricamente coincide con el peso atómico/molecular en uma.</div>
+        </div>
+        <div class="formula-item">
+          <div class="formula">Concentración: C = n / V</div>
+          <div class="concepto">Molaridad como moles de soluto por litro de solución. Es una de las formas más comunes de expresar concentración en química analítica. La molaridad depende de la temperatura (por el volumen). En cálculos estequiométricos, permite relacionar volúmenes de soluciones con cantidades químicas. Otras medidas de concentración incluyen molalidad (moles/kg solvente) y fracción molar.</div>
+        </div>
+      </div>
+
+      <div class="tema">
+        <span class="tema-title">Gases</span>
+        <button class="btn-toggle" onclick="toggle('f_qui2')">Ver fórmulas</button>
+      </div>
+      <div class="formulas" id="f_qui2">
+        <div class="formula-item">
+          <div class="formula">Ley de gases ideales: PV = nRT</div>
+          <div class="concepto">Ecuación de estado que relaciona presión (P), volumen (V), temperatura (T) y cantidad de sustancia (n) para un gas ideal, donde R es la constante universal de los gases (8.314 J/mol·K). Los gases reales se aproximan a este comportamiento a bajas presiones y altas temperaturas. Combina las leyes de Boyle, Charles y Avogadro. Es fundamental en termodinámica y ingeniería química.</div>
+          <div class="ejemplo">Donde P=presión (Pa), V=volumen (m³), n=moles, R=constante (8.314 J/mol·K), T=temperatura (K)</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2025 EstudiaLisama - Portal de Estudio para Grado 11</p>
+    <p>Recursos educativos para matemáticas, castellano, biología, física, química y filosofía</p>
+    <p class="creadores">Creadores: Amir Cantillo, Felipe Zapata, Luis Guerrero, Arley Echeverria, Jose Gomes, Diego Bernal</p>
+  </footer>
+
+  <script>
+    function toggle(id) {
+      const el = document.getElementById(id);
+      el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>
